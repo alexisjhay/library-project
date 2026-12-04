@@ -43,20 +43,23 @@
 		</div>
 
 		<div class="add-book-form hidden">
-			<form class="book-form form-inactive">
+			<form class="book-form form-inactive" novalidate>
 				<div class="form-header">
 					<h2>Add a Book</h2>
 					<button class="close-form">X</button>
 				</div>
 
 				<label for="title">Title:</label>
-				<input type="text" name="title" id="title" required />
+				<input type="text" name="title" id="title" required minlength="8" />
+				<span class="error-title"></span>
 
 				<label for="author">Author:</label>
-				<input type="text" name="author" id="author" required />
+				<input type="text" name="author" id="author" required minlength="4" />
+				<span class="error-author"> </span>
 
 				<label for="page">Page:</label>
-				<input type="number" name="page" id="page" required />
+				<input type="number" name="page" id="page" required minlength="1" />
+				<span class="error-page"></span>
 
 				<div>
 					<input type="checkbox" name="status" id="read-status" />

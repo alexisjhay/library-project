@@ -91,14 +91,23 @@ form label {
 form input:not([type="checkbox"]) {
 	padding: 0.8rem 1rem;
 	font: inherit;
-	margin-bottom: 1rem;
 	border: 1px solid #cfcdcd;
 	border-radius: 10px;
 	min-width: 100px;
 }
 
 form input:not([type="checkbox"]):focus {
-	outline: 1px solid green;
+	outline: 1px solid rgb(201, 201, 201);
+}
+
+form input:not([type="checkbox"]):user-valid {
+	background-color: #dcf7cd;
+	outline: 1px solid rgb(68, 150, 68);
+}
+
+form input:not([type="checkbox"]):user-invalid {
+	background-color: #f7cdcd;
+	outline: 1px solid rgb(235, 102, 102);
 }
 
 form > div {

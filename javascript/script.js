@@ -21,10 +21,59 @@ function openForm() {
 
 function closeForm() {
 	resetInputs();
+	resetValidation();
 	addBookForm.classList.replace("show", "hidden");
 	form.classList.replace("form-active", "form-inactive");
 }
 
+// ADD BOOK FORM VALIDATION
+
+const titleText = document.querySelector("#title");
+const authorText = document.querySelector("#author");
+const pageText = document.querySelector("#page");
+const statusText = document.querySelector("#read-status");
+
+const errorTitle = document.querySelector(".error-title");
+const errorAuthor = document.querySelector(".error-author");
+const errorPage = document.querySelector(".error-page");
+
+const inputArray = [
+	{ input: titleText, span: errorTitle, name: "title" },
+	{ input: authorText, span: errorAuthor, name: "author" },
+	{ input: pageText, span: errorPage, name: "page" },
+];
+
+function validationErrorHandling(input, span) {
+	input.addEventListener("input", () => {
+		errorHandling(input, span);
+	});
+
+	input.addEventListener("blur", () => {
+		errorHandling(input, span);
+	});
+}
+
+function errorHandling(input, span) {
+	span.style.color = "red";
+	if (input.validity.valueMissing) {
+		span.textContent = `Please input a ${input.name}`;
+	} else if (input.validity.tooShort) {
+		span.textContent = `Minimum character is (${input.minLength}) characters`;
+	} else {
+		span.textContent = "";
+		span.style.color = "black";
+	}
+}
+
+for (const inputs of inputArray) {
+	validationErrorHandling(inputs.input, inputs.span);
+}
+function resetValidation() {
+	for (const inputs of inputArray) {
+		inputs.span.textContent = "";
+		inputs.span.style.color = "black";
+	}
+}
 // ADD BOOK EVENT HANDLING
 
 form.addEventListener("click", (e) => {
@@ -34,10 +83,11 @@ form.addEventListener("click", (e) => {
 form.addEventListener("submit", (e) => {
 	e.preventDefault();
 
-	addBookToLibrary();
-	closeForm();
-
-	reset();
+	if (form.checkValidity()) {
+		addBookToLibrary();
+		closeForm();
+		reset();
+	}
 });
 
 // OBJECT CLASS
@@ -63,11 +113,6 @@ const myLibrary = [
 ];
 
 // RETRIEVING INPUT
-
-const titleText = document.querySelector("#title");
-const authorText = document.querySelector("#author");
-const pageText = document.querySelector("#page");
-const statusText = document.querySelector("#read-status");
 
 function getTitle() {
 	return titleText.value.trim();
@@ -221,10 +266,7 @@ function resetResult() {
 }
 
 function resetInputs() {
-	titleText.value = "";
-	authorText.value = "";
-	pageText.value = "";
-	statusText.checked = false;
+	form.reset();
 }
 
 function reset() {
